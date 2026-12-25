@@ -84,7 +84,7 @@ T/W 2.0 ( 69 N), apex 0.3 m: burn 0.17 s, impulse 12.0 N s, gas  22 g, flow 127 
 T/W 2.0 ( 69 N), apex 1.0 m: burn 0.32 s, impulse 21.9 N s, gas  41 g, flow 127 g/s
 T/W 3.0 (103 N), apex 0.3 m: burn 0.10 s, impulse 10.4 N s, gas  19 g, flow 191 g/s
 T/W 3.0 (103 N), apex 1.0 m: burn 0.18 s, impulse 19.0 N s, gas  35 g, flow 191 g/s
-best RC cold-gas rig found, measured: just under 4 lbf = 18 N
+best on an RC car, measured: just under 4 lbf = 18 N; best small bench thruster, claimed: 9.6 lbf = 43 N
 
 ## 8. What scales and what does not
 1/10 geometric mass of a 1,700 kg car: 1.7 kg
@@ -102,3 +102,28 @@ scale car 3.0 kg, tray 140 x 250 mm, S/W 2.0: 1681 Pa = 6.7 inH2O
 ## 10. Fan run time
 2x 50 mm at 43 A, 4S 5000 mAh: 2.8 min at full power using 80 pct of the pack
 4x 70 mm at 56 A, 6S 5000 mAh: 1.1 min at full power using 80 pct of the pack
+
+## 11. What a ducted fan can do, from its free-air thrust
+v = sqrt(F / (rho A)), pressure rise near 0.5 rho v^2. Ideal, unchoked duct, hub about half the bore (A)
+50 mm 4S: 69 m/s, 0.101 m3/s (214 CFM), about 2830 Pa (11.4 inH2O)
+70 mm 6S: 76 m/s, 0.226 m3/s (479 CFM), about 3424 Pa (13.7 inH2O)
+Dyson motor at 220 gf through a 21 mm outlet: 72 m/s, 0.0250 m3/s (53 CFM), 350 W
+that Dyson flow feeds a 0.84 mm gap at 1500 Pa
+handheld vacuum motor, vendor claim 680 L/min: 0.0113 m3/s, feeds a 0.38 mm gap at 1500 Pa
+
+## 12. Gap that opens under the tray while driving from floor to wall
+Slash wheelbase 324 mm; mid-belly gap = L^2 / 8R, tray corner gap = (L^2/4 - x^2) / 2R, x = 140 mm
+ramp radius 0.5 m: middle opens 26.2 mm, tray ends 6.6 mm
+ramp radius 1.0 m: middle opens 13.1 mm, tray ends 3.3 mm
+ramp radius 2.0 m: middle opens  6.6 mm, tray ends 1.7 mm
+ramp radius 3.0 m: middle opens  4.4 mm, tray ends 1.1 mm
+
+## 13. Valve and flywheel for a 180 degree roll from a 0.6 m apex
+two 0.05 s pulses (start, stop): 18.6 N each
+two 0.10 s pulses (start, stop): 10.1 N each
+two 0.20 s pulses (start, stop): 6.1 N each
+2.0 mm hole at 150 psi: about 3.4 N
+3.5 mm hole at 150 psi: about 10.5 N
+1.5 mm hole at 800 psi: about 9.5 N
+flywheel ring 100 g, 35 mm radius:  9976 rpm holds the same roll momentum
+flywheel ring 200 g, 40 mm radius:  3819 rpm holds the same roll momentum

@@ -2,15 +2,16 @@
 
 Goal: a 1/10 scale car that does what Tesla's October 2026 flying Roadster demo does: suck itself down, drive on walls and ceilings, then hop and flip.
 
-Status: research only. No parts bought, nothing built, no design frozen. Pass 1, 2026-12-25.
+Status: research only. No parts bought, nothing built, no design frozen. Pass 2, 2026-12-25.
 
 ## Where it stands
 
 1. **Suction and inverted driving are proven at this scale.** A Traxxas Slash with two 50 mm ducted fans has driven upside down. A 4x4 Slash version made about 19 lbf of downforce on an 8 lb car.
 2. **The skirt is the hard part, not the fans.** Every build failed or struggled there first.
 3. **A Slash is the right test mule but the wrong shape.** It is about 48 percent wider than a 1/10 Roadster. A scale-looking car needs a narrower chassis.
-4. **Cold gas can flip the car but should not be asked to lift it.** The best RC rig found measured just under 18 N. The mule weighs about 38 N.
-5. **The existing Slash firmware would cut the throttle on a wall or ceiling.** Its rollover guard goes to neutral past 50 degrees of roll in every mode except OFF.
+4. **Flying on cold gas works, and landing is the unsolved part.** A half-scale foam Cybertruck flipped repeatedly in late 2026 and never landed on its wheels, because its valves fired tens of milliseconds apart. At 1/10 the timing has to be tighter still.
+5. **Getting from floor to wall may be harder than the ceiling.** On a 1 m radius ramp the gap under the middle of a Slash opens about 13 mm, which breaks the seal unless the skirt can follow it.
+6. **The existing Slash firmware would cut the throttle on a wall or ceiling.** Its rollover guard goes to neutral past 50 degrees of roll in every mode except OFF.
 
 ## Proposed order (a proposal, not a decision)
 
@@ -30,7 +31,7 @@ Status: research only. No parts bought, nothing built, no design frozen. Pass 1,
 - [03-existing-assets.md](03-existing-assets.md): what can be reused from the RC, ROS 2 and 3D printing work
 - [04-sizing.md](04-sizing.md): suction, fan, mass and gas numbers
 - [05-control-and-safety.md](05-control-and-safety.md): firmware gaps, failure handling, hazards, rules
-- [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md): **start here if you are the next agent**
+- [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md): **start here if you are the next agent**. Each open question also has a GitHub issue
 - [SOURCES.md](SOURCES.md): every source with how far it was read
 - [tools/sizing.py](tools/sizing.py): the arithmetic, standard library only
 
@@ -42,3 +43,11 @@ These follow the Grumman research skill: no source, no finding. When two sources
 - **Claimed**: stated by a maker or vendor, not independently checked.
 - **Estimate**: calculated here from stated assumptions.
 - **Inferred**: a conclusion drawn here from reading, not tested.
+
+Once hardware exists, a result about our own car also carries its stage, so one stage is never read as proof of the next:
+
+- **Modeled**: calculated or simulated.
+- **Bench-tested**: measured on the bench, with the record linked.
+- **Track-verified**: observed on the running car, with the run linked.
+
+Everything in this folder about our own car is modeled today.

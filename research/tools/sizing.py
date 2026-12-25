@@ -118,7 +118,7 @@ def hop():
             gas = thrust * tb / (isp * G)
             print("T/W %.1f (%3.0f N), apex %.1f m: burn %.2f s, impulse %4.1f N s, gas %3.0f g, flow %3.0f g/s"
                   % (tw, thrust, h, tb, thrust * tb, gas * 1000, gas / tb * 1000))
-    print("best RC cold-gas rig found, measured: just under 4 lbf = %.0f N" % (4 * 4.448))
+    print("best on an RC car, measured: just under 4 lbf = %.0f N; best small bench thruster, claimed: 9.6 lbf = %.0f N" % (4 * 4.448, 9.6 * 4.448))
 
 
 def variant():
@@ -137,6 +137,50 @@ def battery():
         print("%s: %.1f min at full power using 80 pct of the pack" % (label, ah * .8 / amps * 60))
 
 
+def fan_capability():
+    head("11. What a ducted fan can do, from its free-air thrust")
+    print("v = sqrt(F / (rho A)), pressure rise near 0.5 rho v^2. Ideal, unchoked duct, hub about half the bore (A)")
+    for name, kgf, bore, hub in (("50 mm 4S", 0.85, .050, .025), ("70 mm 6S", 2.09, .070, .033)):
+        area = math.pi / 4 * (bore**2 - hub**2)
+        v = math.sqrt(kgf * G / (RHO * area))
+        dp = 0.5 * RHO * v * v
+        print("%s: %.0f m/s, %.3f m3/s (%.0f CFM), about %.0f Pa (%.1f inH2O)"
+              % (name, v, v * area, v * area * 2118.88, dp, dp / INH2O))
+    a = math.pi / 4 * 0.021**2
+    v = math.sqrt(0.220 * G / (RHO * a))
+    print("Dyson motor at 220 gf through a 21 mm outlet: %.0f m/s, %.4f m3/s (%.0f CFM), 350 W" % (v, v * a, v * a * 2118.88))
+    q = 680 / 60000
+    per = 2 * (8.25 + 11) * IN
+    leak = 0.61 * per * math.sqrt(2 * 1500 / RHO)
+    print("that Dyson flow feeds a %.2f mm gap at 1500 Pa" % (v * a / leak * 1000))
+    gap = q / leak * 1000
+    print("handheld vacuum motor, vendor claim 680 L/min: %.4f m3/s, feeds a %.2f mm gap at 1500 Pa" % (q, gap))
+
+
+def transition():
+    head("12. Gap that opens under the tray while driving from floor to wall")
+    print("Slash wheelbase 324 mm; mid-belly gap = L^2 / 8R, tray corner gap = (L^2/4 - x^2) / 2R, x = 140 mm")
+    for r in (0.5, 1.0, 2.0, 3.0):
+        print("ramp radius %.1f m: middle opens %4.1f mm, tray ends %3.1f mm"
+              % (r, .324**2 / 8 / r * 1000, (.162**2 - .140**2) / 2 / r * 1000))
+
+
+def valve():
+    head("13. Valve and flywheel for a 180 degree roll from a 0.6 m apex")
+    inertia, arm = 0.0285, 0.148
+    t = 2 * math.sqrt(2 * 0.6 / G)
+    h = inertia * math.pi / t
+    for pulse in (0.05, 0.10, 0.20):
+        rate = math.pi / (t - pulse)
+        print("two %.2f s pulses (start, stop): %.1f N each" % (pulse, inertia * rate / arm / pulse))
+    for psi, d in ((150, 2.0), (150, 3.5), (800, 1.5)):
+        p = (psi + 14.7) * PSI
+        print("%.1f mm hole at %d psi: about %.1f N" % (d, psi, 1.2 * 0.8 * p * math.pi / 4 * (d / 1000)**2))
+    for m, r in ((0.10, .035), (0.20, .040)):
+        w = h / (m * r * r)
+        print("flywheel ring %3.0f g, %2.0f mm radius: %5.0f rpm holds the same roll momentum" % (m * 1000, r * 1000, w * 60 / 2 / math.pi))
+
+
 def scaling():
     head("8. What scales and what does not")
     m = 1700
@@ -146,5 +190,5 @@ def scaling():
     print("Froude time scale 1/10: %.2f, so a 4 s full-size flight looks like %.1f s" % (math.sqrt(.1), 4 * math.sqrt(.1)))
 
 
-for f in (suction, wall, leakage, fans, flight, edf_lift, flip, hop, scaling, variant, battery):
+for f in (suction, wall, leakage, fans, flight, edf_lift, flip, hop, scaling, variant, battery, fan_capability, transition, valve):
     f()
