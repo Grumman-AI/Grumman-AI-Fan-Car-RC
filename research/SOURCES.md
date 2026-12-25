@@ -68,3 +68,94 @@ Transcripts are speech to text. Check a number against the video before building
 - Evan Lang, cold gas landing rocket, skimmed: https://www.youtube.com/watch?v=--sUAICq0Ek
 - ProjectAir, "Vacuum Effect RC Car": https://www.youtube.com/watch?v=KUjRkqiQwXc
 - "Rocket Science 103: Cold-Gas Thruster Analysis", Utah State course notes (MAE 5900), includes paintball tank math
+
+## Pressure sensors and Teensy
+
+All accessed 2026-12-25. How far each was read is stated. Sentences below are the ones used.
+
+- [P1] Honeywell TruStability HSC Series datasheet, `50099148-A-EN`, August 2014, Digikey host, converted text of the full PDF: https://media.digikey.com/pdf/Data%20Sheets/Honeywell%20PDFs/HSC_DS.pdf
+- [P2] Honeywell HSC product page (US and CA, same series page): https://automation.honeywell.com/us/en/products/sensing-solutions/sensors/pressure-sensors/board-mount-pressure-amplified/trustability-hsc-series-board-mount-pressure-sensor and https://automation.honeywell.com/ca/en/products/sensing-solutions/sensors/pressure-sensors/board-mount-pressure-amplified/trustability-hsc-series-board-mount-pressure-sensor — product copy and document list read; the 6.31 MB datasheet dated 8/21/2025 linked there was not downloaded
+- [P4] TE Connectivity MS4525DO English datasheet via DocumentDelivery (product page names this file `ENG_DS_MS4525DO_B11.pdf`): https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocLang=English&DocNm=MS4525DO&DocType=DS — full converted text
+- [P5] Farnell-hosted MS4525DO PDF, weight listed as 3 g: https://www.farnell.com/datasheets/3668668.pdf — full converted text. A "04/2019" revision date was not on the pages read
+- [P6] TE product page `4525DO-DS3BK001GSF`: https://www.te.com/de/product-4525DO-DS3BK001GSF.html — product attributes read
+- [P7] All Sensors DLHR Series, `DS-0350` Rev C: https://www.allsensors.com/hubfs/Product-Data-Sheets/DS-0350.pdf — full converted text (18 pages)
+- [P8] Honeywell ABP2 Series datasheet `32350268` Issue 1, English: https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/pressure-sensors/board-mount-pressure-sensors/basic-abp2-series/documents/sps-siot-abp2-series-datasheet-32350268-en.pdf — description, Table 2, nomenclature, and range tables read
+- [P9] Honeywell ABP2 Series datasheet `32350268` Issue A, Digikey host: https://media.digikey.com/pdf/Data%20Sheets/Honeywell%20Sensing%20&%20Control%20PDFs/ABP2_DS.pdf — operating table and `AAHEX` power tables read
+- [P10] ST MPXV5004DP datasheet `DS15287` Rev 1, July 2026: https://www.st.com/resource/en/datasheet/mpxv5004dp.pdf — full converted text
+- [P11] ST MPXV5010DP datasheet `DS15238` Rev 1, May 2026: https://www.st.com/resource/en/datasheet/mpxv5010dp.pdf — full converted text
+- [P12] ST MPXV7002DP datasheet `DS15258` Rev 1, June 2026: https://www.st.com/resource/en/datasheet/mpxv7002dp.pdf — full converted text
+- [P13] PJRC Teensy 4.1 store page: https://www.pjrc.com/store/teensy41.html — specifications, digital pins, analog pins, I2C, SPI sections read
+- [P14] PJRC Teensy technical specifications table: https://www.pjrc.com/teensy/techspecs.html — Teensy 4.1 column read
+- [P15] Freescale MPX5010/MPXV5010 PDF on Octopart (older, not the ST rebrand): https://datasheet.octopart.com/MPX5010DP-Freescale-Semiconductor-datasheet-9745856.pdf — operating table and mechanical mass table read
+- [P16] Utmel distributor comparison, MPXV5004DP vs MPXV7002DP: https://www.utmel.com/compare/MPXV5004DP--4688887-vs-MPXV7002DP--4688920 — attribute table read; not a datasheet
+- [P17] Honeywell technical note `008282-1-EN`, December 2014, Diagnostics for TruStability HSC and SSC Series, third-party hosted copy: https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/G-I/H/honeywell/TS%20HSC%20and%20SSC%20Diagnostics%20TN_008282-1-EN_Final_05Jan15.pdf — status-bit table and Figure 1 read. Honeywell's product page lists an I2C communications TN (8/13/2025, 212.26 KB); that PDF was not retrieved (guessed CDN paths 404)
+
+Tried, not used for numbers:
+
+- https://www.mouser.com/datasheet/3/705/1/iot_trustability_hsc_series_high_accuracy_board_mount_pressure_sensors_50099148_a_ciid_151133_cn.pdf — HTTP 200 with `text/html`, not the PDF
+- https://www.mouser.com/datasheet/3/2640/1/ENG_DS_MS4525DO_B11.pdf — 403 from this VM
+- https://www.mouser.com/pdfDocs/DLHRseries.pdf — HTTP 200 with `text/html`, not the PDF
+- https://www.manualshelf.com/manual/honeywell/hscdrrd005ndaa5/datasheet-english/page-14.html — HTTP 403
+- https://www.cdiweb.com/datasheets/te/ms4525do.pdf — 404
+- Honeywell I2C communications TN PDF — listed on [P2], file not retrieved
+
+Sentences relied on:
+
+- [P1] "Calibrated output values for pressure are updated at approximately 1 kHz for analog and 2 kHz for digital."
+- [P1] "The sensor is characterized for operation from a single power supply of either 3.3 Vdc or 5.0 Vdc."
+- [P1] "14-bit digital output (min. 12-bit sensor resolution)"
+- [P1] Table 1: "Digital interface clock frequency: I2 C SPI" min 100 / 50, max 400 / 800 kHz
+- [P1] Table 5 analog, ranges ≤40 mbar | 4 kPa | 20 inH2O, 3.3 Vdc: min 3.27, typ 3.3, max 3.33 Vdc
+- [P1] Table 5 analog, ranges ≥60 mbar | 6 kPa | 1 psi, 3.3 Vdc: min 3.0, typ 3.3, max 3.6 Vdc
+- [P1] Table 6 digital: "Response time" typical 0.46 ms; "Accuracy" max ±0.25 %FSS BFSL; "Output resolution" 12 bits
+- [P1] Table 6: "Orientation sensitivity (±1 g)" typical ±0.1 %FSS for pressure ranges <40 mbar | 4 kPa | 20 inH2O
+- [P1] "SPI output function is not available in SIP package."
+- [P1] Table 8: `060MD` Pmin −60, Pmax 60 mbar; Over Pressure 850; Burst Pressure 1000; Common Mode 10000; TEB ±1%
+- [P1] Table 10: `020ND` Pmin −20, Pmax 20 inH2O; Working 175; Over 350; Burst 550; Common Mode 4200; TEB ±1%
+- [P1] Table 10: `001PD` Pmin −1, Pmax 1 psi; Over 10; Burst 15; Common Mode 150; TEB ±1%
+- [P1] Output type codes: "2: I²C, Address 0x28" through "7: I²C, Address 0x78"; "S: SPI"
+- [P1] Transfer function A: "2¹⁴ counts (digital)"
+- [P1] Table 4: "Differential | Output is proportional to the difference between the pressures applied to each port (Port 1 – Port 2)."
+- [P1] DIP AN drawing: "axial port diameter Ø4,93 [0.194]; axial port length 7,95 [0.313]"
+- [P1] footer: "50099148-A-EN IL50" "August 2014"
+- [P1] "Ensure liquid media contains no particulates. All TruStability® sensors are dead-ended devices. Particulates can accumulate inside the sensor, causing damage or affecting sensor output."
+- [P2] "TruStability® Board Mount Pressure Sensors: HSC Series application/pdf 6.31 MB 8/21/2025"
+- [P4] "digital output pressure (14bit) and temperature (11bit) transducer"
+- [P4] "The sensor operates from single supply of either 3.3 or 5.0VDC"
+- [P4] "The 1/8” barbed pressure ports mate securely with 3/32” ID tubing."
+- [P4] "Overpressure TA = 25 °C, both Ports Not to Exceed 300 psi"
+- [P4] Table 1 range 001: burst 20 psi (DS and SS, TP, MM)
+- [P4] "Accuracy -0.25 0.25 % SPAN"; "Total Error Band -1 1 % SPAN"; "Weight 1.43 2.02 grams"; "Update time 0.5 ms"
+- [P4] "Start time to data ready is the time to get valid data after POR (power on reset). The time to get subsequent valid data is then specified by the update time specification."
+- [P4] Interface: "I I 2C (Addr. 0x28H)", "J I 2C (Addr. 0x36H)", "K I 2C (Addr. 0x46H)", "S SPI (Not available for ‘L’ pin Style)"
+- [P4] "Output is not ratiometric to supply voltage."
+- [P5] "Weight 3 grams" (same update time 0.5 ms and accuracy ±0.25% span as [P4])
+- [P6] "Gauge, .068 bar [1 psi], 14 bit ADC, ±0.25% Span Pressure Accuracy"; "Prüfdruckbereich : 300 psi"; "Data sheet ENG_DS_MS4525DO_B11.pdf Englisch"
+- [P7] "1.68V to 3.6V Supply Voltage Range"; "I2C or SPI Interface (Automatically Selected)"; "High Resolution 16/17/18 bit Output"
+- [P7] "NOTE: The four-pin (SIP) packages only support the I2C interface."
+- [P7] DLHR-L20D: operating ±20 inH2O, proof 200 inH2O, burst 500 inH2O
+- [P7] Offset Position Sensitivity (±1g), L05x, L10x, L20x, L30x, L60x: typical ±0.05 %FSS
+- [P7] Data Update Time Start-Single: 16 bit typ 2.80 max 3.1 ms; 17 bit typ 3.20 max 3.6 ms; 18 bit typ 3.70 max 4.1 ms
+- [P7] "DATA UPDATE TIME IS EXCLUSIVE OF COMMUNICATIONS, FROM COMMAND RECEIVED TO END OF BUSY STATUS."
+- [P7] SCLK frequency min 0.05 max 5 MHz
+- [P7] "I2C Address" typical 41 decimal; order guide "Auto I2C, address 0x29/SPI"
+- [P8] "Calibrated output values for pressure and temperature are updated at approximately 200 Hz."
+- [P8] Table 2 Update/data rate: analog typical 1000; digital min 161 typical 204 Samples/s
+- [P9] "Data rate (assumes command AAHEX) | 161 | 204 | — | samples/s"; "Startup time (power up to data ready)4 | — | 7.5 | — | ms"
+- [P10] "Pressure range ... Max 3.92 400 ... Units kPa mm H2O"; "Supply voltage ... 4.75 5.0 5.25 VDC"; "Offset ... 0.75 1.0 1.25 V"; "Full-scale span @ 400 mm H2O (3.92 kPa) ... 3.92 V"
+- [P10] Accuracy with autozero ±1.5 %VFSS (0 to 100 mm H2O) and ±2.5 %VFSS (100 to 400 mm H2O); without autozero ±6.25 %VFSS
+- [P10] "DS15287 - Rev 1 - July 2026"; "22-Jul-2026 1 Initial release from ST, rebranded NXP document"
+- [P11] Pressure Range max 10 kPa / 1019.78 mm H2O; Voff typ 0.2 Vdc; VFSO typ 4.7 Vdc; Accuracy ±5.0 %VFSS; Response Time typ 1.0 ms; VS 4.75 to 5.25 Vdc
+- [P11] "DS15238 - Rev 1 - May 2026"; Pmax 40 kPa
+- [P12] "Pressure rRange ... Min –2.0 ... Max 2.0 ... Unit kPa"; Accuracy typical ±2.5 with autozero, max ±6.25 %VFSS; Response time typ 1.0 ms
+- [P12] "DS15258 - Rev 1 - June 2026"
+- [P13] "8 serial, 3 SPI, 3 I2C ports"
+- [P13] "Teensy 4.1 pins accept 0 to 3.3V signals. The pins are not 5V tolerant. Do not drive any digital pin higher than 3.3V."
+- [P13] "The default resolution is 10 bits (input range 0 to 1023), but can be adjusted with analogReadResolution. The hardware allows up to 12 bits of resolution, but in practice only up to 10 bits are normally usable due to noise."
+- [P13] "The analog input range is fixed at 0 to 3.3V. On Teensy 4.1, the analogReference() function has no effect. The analog pins are not 5V tolerant. Do not drive any analog pin higher than 3.3 volts."
+- [P13] "All I2C ports support 100, 400, and 1000 kbit/sec speeds."
+- [P13] "3 ports for SPI (signals MOSI, MISO, SCK)"; "Each SPI chip requires a chip select (CS) signal."
+- [P15] "0.2 to 4.7 V OUTPUT"; Response Time typ 1.0 ms; Maximum Pressure Pmax 75 kPa; "Weight, Basic Element (Case 867) 4.0 grams"; "Weight, Basic Element (Case 482) 1.5 grams"
+- [P16] MPXV5004DP "Output: 1 V ~ 4.9 V", "Operating Pressure: 0.57PSI (3.92kPa)"; MPXV7002DP "Operating Pressure: ±0.29PSI (±2kPa)", "Response Time: 1000 µs"
+- [P17] Status bits: "0 0 Normal Operation, Valid Data"; "1 0 Stale Data"; "1 1 Diagnostic Condition"; Figure 1 labels "Status Bridge Data [13:8]" and "Bridge Data [7:0]"
+- [P17] "The TruStability ® Board Mount Pressure Sensors, HSC Series and SSC Series, offer an optional diagnostic function on both the digital and analog output devices which the customer must select as a part of the catalog listing, if it is desired."
