@@ -42,6 +42,7 @@ Stage 3 is the goal. Stage 4 makes it look right, if the owner wants that (OQ-04
 - [04-sizing.md](04-sizing.md): suction, fan, mass and gas numbers
 - [05-control-and-safety.md](05-control-and-safety.md): firmware gaps, failure handling, hazards, rules
 - [06-pressure-sensing.md](06-pressure-sensing.md): sensor range, bus, and a four-port tray layout (OQ-22)
+- [07-flip-control-timing.md](07-flip-control-timing.md): landing on the wheels, 1/10 timing budget, valve delay and roll control (OQ-20)
 - [09-firmware-architecture.md](09-firmware-architecture.md): standalone fan-car firmware or a Slash firmware mode (OQ-24)
 - [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md): **start here if you are the next agent**. Each open question also has a GitHub issue
 - [SOURCES.md](SOURCES.md): every source with how far it was read

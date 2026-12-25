@@ -19,6 +19,7 @@ From reading `firmware/src/main.cpp` and `config.h` in GerdsenAI-Slash at commit
 - A fan battery separate from drive, with its own voltage cutoff handled as an alarm, never as a sudden stop.
 - Closed-loop fan speed on tray pressure, since fan batteries sag within a few runs.
 - Thruster valves characterized one by one, with opening and closing delays stored and corrected for. Late valves are what crashed the closest comparable build.
+- Timing budget, mean-delay versus jitter, and quaternion roll control for the flip: [07-flip-control-timing.md](07-flip-control-timing.md).
 - Logging. None exists in the current firmware, and stage 0 is worthless without data.
 
 Whether this belongs in its own firmware project or as a mode of the Slash firmware (OQ-24): [09-firmware-architecture.md](09-firmware-architecture.md).
