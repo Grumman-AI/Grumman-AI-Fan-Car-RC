@@ -141,41 +141,41 @@ All numbers here are **Modeled** from `research/tools/sizing.py` section 15, wit
 
 ### Short answer
 
-A 20 to 30 degree straight ramp with a gentle transition radius (`R` of at least 3 m, ideally 5 m or more) and the landing surface **1.0 to 2.0 m below the launch lip** gives enough air to roll a 180 or 360 degree flip without needing long-jump speeds:
+A 20 to 30 degree ramp whose curved lip (circular-arc radius `R` of at least 3 m, ideally 5 m or more, reaching the lip at the exit angle) launches cleanly, and a landing surface **1.0 to 2.0 m below the launch lip**, gives enough air to roll a 180 or 360 degree flip without needing long-jump speeds. (`R` here is the radius of the curve that reaches the lip; an entry-only transition curve followed by a straight ramp gives zero pitch rate from curvature at the lip — see below.)
 
-- **180 degree roll (Modeled):** a 30 degree ramp at **6.86 m/s (15 mph)** at the lip, reaching a 0.6 m apex above the lip, onto a landing surface **1.0 m below the lip**. Air time 0.92 s, lands **5.5 m** out horizontally from the lip. With 0.15 s spin-up and 0.15 s spin-down (so roll rate is back to zero at touchdown), each roll thrust pulse needs **5.2 N** (about **0.8 g** of gas at an assumed 30 s Isp). That is inside the 3.5 mm, 150 psi valve figure of about 10.5 N in section 13.
-- **360 degree roll (Modeled):** the same 30 degree ramp at **6.86 m/s (15 mph)** and 0.6 m apex, but with the landing surface **2.0 m below the lip**. Air time 1.08 s, lands **6.4 m** out horizontally. Each pulse needs **8.7 N** (about **1.3 g** gas), which fits under the 10.5 N valve figure with margin. On a level landing table at lip height (`drop = 0`), a 360 degree roll needs **14.7 N** per pulse, which is above that valve figure.
+- **180 degree roll (Modeled):** a 30 degree ramp at **6.86 m/s (15 mph)** at the lip, reaching a 0.6 m apex above the lip, onto a landing surface **1.0 m below the lip**. Air time 0.92 s, lands **5.5 m** out horizontally from the lip. With 0.15 s spin-up and 0.15 s spin-down (so roll rate is back to zero at touchdown), each roll thrust pulse needs **5.2 N**, and the pair of start and stop pulses uses about **5.3 g** of gas total at an assumed 30 s Isp. The 5.2 N pulse force is inside the 3.5 mm, 150 psi valve figure of about 10.5 N in section 13.
+- **360 degree roll (Modeled):** the same 30 degree ramp at **6.86 m/s (15 mph)** and 0.6 m apex, but with the landing surface **2.0 m below the lip**. Air time 1.08 s, lands **6.4 m** out horizontally. Each pulse needs **8.7 N** (about **8.9 g** gas total for the start and stop pair), which fits under the 10.5 N valve figure with margin. On a level landing table at lip height (`drop = 0`), a 360 degree roll needs **14.7 N** per pulse, which is above that valve figure.
 
 ### Model assumptions and table
 
-Inputs (all **A**): roll inertia 0.0285 kg m2 and lever arm 0.148 m (same values as section 13); trapezoidal roll rate with 0.15 s spin-up and 0.15 s spin-down each so peak roll rate is `angle / (airtime - 0.15)` and angular velocity reaches zero at touchdown; cold gas effective Isp 30 s (same assumption as section 7). Symmetric start and stop pulses give total impulse `2 * I * omega` and gas mass `impulse / (Isp * g)`. Peak speed in the table is lip launch speed; no aerodynamic drag is included (landing on a lower surface adds hang time because the car also falls the extra drop below the lip). **Inferred:** driving up the ramp costs kinetic energy (`m g h`), so the car's approach speed before the ramp must exceed the lip speed by `sqrt(2 g h_ramp)` for a ramp of vertical rise `h_ramp`.
+Inputs (all **A**): roll inertia 0.0285 kg m2 and lever arm 0.148 m (same values as section 13); trapezoidal roll rate with 0.15 s spin-up and 0.15 s spin-down each so peak roll rate is `angle / (airtime - 0.15)` and angular velocity reaches zero at touchdown; cold gas effective Isp 30 s (same assumption as section 7). Symmetric start and stop pulses give total angular impulse `2 * I * omega` (N m s), total **linear** impulse `J = 2 * I * omega / arm` (N s) at lever arm `arm`, and gas mass `J / (Isp * g)` — this gas mass covers **both** pulses combined, not one pulse. Speed in the table is lip launch speed and `apex_h` is ballistic apex height above the lip (`v_y^2 / (2 g)`), not physical ramp height; no aerodynamic drag is included (landing on a lower surface adds hang time because the car also falls the extra drop below the lip). **Inferred (ideal coasting climb, no drive work and no drag or rolling losses):** for vertical ramp rise `h_ramp`, energy conservation gives approach speed `v_approach = sqrt(v_lip^2 + 2 * g * h_ramp)` (squared speeds combine: for `v_lip = 6.86 m/s` and a 1 m rise, `v_approach = 8.17 m/s`, not `6.86 + sqrt(2 g)`). A powered climb where the wheels drive up the ramp adds drive work and loses some energy to rolling resistance, so required approach speed differs.
 
-| Apex above lip (m) | Ramp (deg) | Landing drop below lip (m) | Lip speed (m/s, mph) | Air time (s) | Lands out (m) | Impact speed (m/s) | 180 deg: avg / peak (deg/s), N per pulse, gas (g) | 360 deg: avg / peak (deg/s), N per pulse, gas (g) |
+| Apex above lip (m) | Ramp (deg) | Landing drop below lip (m) | Lip speed (m/s, mph) | Air time (s) | Lands out (m) | Impact speed (m/s) | 180 deg: avg / peak (deg/s), N per pulse, total gas (g) | 360 deg: avg / peak (deg/s), N per pulse, total gas (g) |
 |---|---|---|---|---|---|---|---|---|
-| 0.3 | 20 | 0.0 | 7.09 (16) | 0.49 | 3.3 | 7.1 | 364 / 522, 11.7 N, 1.8 g | 728 / 1044, 23.4 N, 3.5 g |
-| 0.3 | 20 | 1.0 | 7.09 (16) | 0.76 | 5.1 | 8.4 | 236 / 294, 6.6 N, 1.0 g | 472 / 588, 13.2 N, 2.0 g |
-| 0.6 | 20 | 0.0 | 10.03 (22) | 0.70 | 6.6 | 10.0 | 257 / 328, 7.3 N, 1.1 g | 515 / 655, 14.7 N, 2.2 g |
-| 0.6 | 20 | 0.5 | 10.03 (22) | 0.82 | 7.8 | 10.5 | 219 / 267, 6.0 N, 0.9 g | 437 / 535, 12.0 N, 1.8 g |
-| 0.6 | 20 | 1.0 | 10.03 (22) | 0.92 | 8.7 | 11.0 | 195 / 233, 5.2 N, 0.8 g | 391 / 467, 10.5 N, 1.6 g |
-| 0.6 | 30 | 1.0 | 6.86 (15) | 0.92 | 5.5 | 8.2 | 195 / 233, 5.2 N, 0.8 g | 391 / 467, 10.5 N, 1.6 g |
-| 0.6 | 20 | 2.0 | 10.03 (22) | 1.08 | 10.2 | 11.8 | 167 / 194, 4.3 N, 0.7 g | 334 / 388, 8.7 N, 1.3 g |
-| 0.6 | 30 | 2.0 | 6.86 (15) | 1.08 | 6.4 | 9.3 | 167 / 194, 4.3 N, 0.7 g | 334 / 388, 8.7 N, 1.3 g |
-| 1.0 | 20 | 1.0 | 12.95 (29) | 1.09 | 13.3 | 13.7 | 165 / 191, 4.3 N, 0.6 g | 330 / 383, 8.6 N, 1.3 g |
+| 0.3 | 20 | 0.0 | 7.09 (16) | 0.49 | 3.3 | 7.1 | 364 / 522, 11.7 N, 11.9 g | 728 / 1044, 23.4 N, 23.9 g |
+| 0.3 | 20 | 1.0 | 7.09 (16) | 0.76 | 5.1 | 8.4 | 236 / 294, 6.6 N, 6.7 g | 472 / 588, 13.2 N, 13.4 g |
+| 0.6 | 20 | 0.0 | 10.03 (22) | 0.70 | 6.6 | 10.0 | 257 / 328, 7.3 N, 7.5 g | 515 / 655, 14.7 N, 15.0 g |
+| 0.6 | 20 | 0.5 | 10.03 (22) | 0.82 | 7.8 | 10.5 | 219 / 267, 6.0 N, 6.1 g | 437 / 535, 12.0 N, 12.2 g |
+| 0.6 | 20 | 1.0 | 10.03 (22) | 0.92 | 8.7 | 11.0 | 195 / 233, 5.2 N, 5.3 g | 391 / 467, 10.5 N, 10.7 g |
+| 0.6 | 30 | 1.0 | 6.86 (15) | 0.92 | 5.5 | 8.2 | 195 / 233, 5.2 N, 5.3 g | 391 / 467, 10.5 N, 10.7 g |
+| 0.6 | 20 | 2.0 | 10.03 (22) | 1.08 | 10.2 | 11.8 | 167 / 194, 4.3 N, 4.4 g | 334 / 388, 8.7 N, 8.9 g |
+| 0.6 | 30 | 2.0 | 6.86 (15) | 1.08 | 6.4 | 9.3 | 167 / 194, 4.3 N, 4.4 g | 334 / 388, 8.7 N, 8.9 g |
+| 1.0 | 20 | 1.0 | 12.95 (29) | 1.09 | 13.3 | 13.7 | 165 / 191, 4.3 N, 4.4 g | 330 / 383, 8.6 N, 8.7 g |
 
 **Caveat on drops and impact (Inferred):** landing lower buys air time, but total drop from apex to floor is `landing drop + apex above lip`, so vertical impact energy rises too. The 30 degree ramp with a 2.0 m drop lands at 9.3 m/s total speed. Whether tires and suspension absorb that without bottoming out is not modeled here; it belongs to the landing survival work in OQ-28 (#31). Landing onto foam or a landing slope rather than hard concrete is a separate bench/track question and is not tested here.
 
 ### Why the ramp's pitch rate matters and throttle alone cannot roll the car
 
-- **Unbanked ramps pitch, they do not roll.** A car going through a curved ramp transition of radius `R` at speed `v` rotates nose-up at angular rate `v / R` (rad/s) while on the curve. A straight or unbanked ramp adds **zero** roll rate about the car's lengthwise axis at the lip. **Inferred:** a banked or twisted lip could start some roll, but it also mixes yaw and roll into the launch direction, so this table uses zero initial roll from the ramp and active thrust/flywheel to create and stop roll.
+- **Unbanked ramps pitch, they do not roll; geometry of `R` matters.** For a **circular-arc lip curve of radius `R` that reaches the lip** at exit angle `alpha` (exit tangent angle = lip angle), the car rotates nose-up at lip pitch rate `v / R` (rad/s) at launch and at pitch rate `v / R` throughout the curve (arc vertical rise alone is `R * (1 - cos(alpha))`, e.g. 0.40 m for `R = 3 m` and `alpha = 30 deg`). If `R` is instead only an **entry transition curve** that blends onto a straight ramp slope, `v / R` applies only on that entry curve: the straight section has constant pitch angle and the car leaves the lip with **zero pitch rate from ramp curvature** (having rotated nose-up by roughly `alpha` during entry). A straight or unbanked ramp adds **zero** roll rate about the car's lengthwise axis at the lip. **Inferred:** a banked or twisted lip could start some roll, but it also mixes yaw and roll into the launch direction, so this table uses zero initial roll from the ramp and active thrust/flywheel to create and stop roll.
 - **Model outputs (`v / R`):**
 
-| Lip speed | R = 1.5 m | R = 2.0 m | R = 3.0 m | R = 5.0 m |
+| Lip speed | Lip curve R = 1.5 m | Lip curve R = 2.0 m | Lip curve R = 3.0 m | Lip curve R = 5.0 m |
 |---|---|---|---|---|
 | 6.9 m/s (15 mph) | 264 deg/s (264 deg in 1 s air) | 198 deg/s | 132 deg/s | 79 deg/s |
 | 10.0 m/s (22 mph) | 382 deg/s (382 deg in 1 s air) | 286 deg/s | 191 deg/s | 115 deg/s |
 | 12.9 m/s (29 mph) | 493 deg/s (493 deg in 1 s air) | 370 deg/s | 246 deg/s | 148 deg/s |
 
-- **What settles the kicker radius:** a tight 1.5 m transition radius at 10 m/s leaves the car pitching near 382 deg/s as it leaves the lip — more than a full end-over-end rotation in one second if uncorrected. Choosing `R` of 3 to 5 m keeps initial pitch rate to 115–191 deg/s at that speed. The four driven wheels can counter pitch in air by throttle blips and braking (wheel inertia acts about the left-right axle axis, which Traxxas describes as throttle-controlled rotation for backflips [J1]). **Wheel inertia about that axis cannot produce roll.** Roll must come from lateral cold-gas pulses (or a roll-axis flywheel, section 7/13), and must be stopped before touchdown.
+- **What settles the lip curve radius (for a curve reaching the lip):** a tight 1.5 m curved lip radius at 10 m/s leaves the car pitching near 382 deg/s as it leaves the lip — more than a full end-over-end rotation in one second if uncorrected. Choosing a lip-reaching curve radius `R` of 3 to 5 m keeps initial pitch rate to 115–191 deg/s at that speed. (For an entry-only curve onto a straight slope, launch pitch rate from curvature is zero instead, and the pitch-control burden at the lip is low; `R` there mainly shapes the ramp rise and entry smoothness.) The four driven wheels can counter pitch in air by throttle blips and braking (wheel inertia acts about the left-right axle axis, which Traxxas describes as throttle-controlled rotation for backflips [J1]). **Wheel inertia about that axis cannot produce roll.** Roll must come from lateral cold-gas pulses (or a roll-axis flywheel, section 7/13), and must be stopped before touchdown.
 
 ### Checked against published jump numbers
 

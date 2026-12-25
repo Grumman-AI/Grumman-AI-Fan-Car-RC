@@ -206,8 +206,8 @@ def ramp_roll():
     ta = 0.15                               # A spin-up and spin-down duration each (trapezoidal roll profile)
     print("roll inertia %.4f kg m2, lever arm %.3f m (A, section 13); %.2f s spin-up and %.2f s spin-down each, angular rate zero at touchdown; Isp %.0f s (A)"
           % (inertia, arm, ta, ta, isp))
-    print("drop is landing surface height below the launch lip (0 = level table as section 14). Force is N per effective thrust pulse.")
-    print("apex_h ramp_deg drop_m speed_m_s mph airtime_s lands_m v_impact | 180: avg peak deg/s force_N gas_g | 360: avg peak deg/s force_N gas_g")
+    print("drop is landing surface height below the launch lip (0 = level table as section 14). apex_h is ballistic apex height above lip. Force is N per effective thrust pulse; gas_g is total gas for BOTH start and stop pulses.")
+    print("apex_h ramp_deg drop_m speed_m_s mph airtime_s lands_m v_impact | 180: avg peak deg/s force_N gas_g_total | 360: avg peak deg/s force_N gas_g_total")
     for h, deg, drop in ((0.3, 20, 0.0), (0.3, 20, 1.0), (0.6, 20, 0.0), (0.6, 20, 0.5), (0.6, 20, 1.0), (0.6, 30, 1.0), (0.6, 20, 2.0), (0.6, 30, 2.0), (1.0, 20, 1.0)):
         vy = math.sqrt(2 * G * h)
         v = vy / math.sin(math.radians(deg))
@@ -220,15 +220,15 @@ def ramp_roll():
         for ang in (180, 360):
             avg = ang / t_air
             omega = math.radians(ang) / (t_air - ta)
-            j_tot = 2 * inertia * omega
+            j_tot = 2 * inertia * omega / arm   # angular impulse (N m s) / lever arm (m) = linear impulse (N s) for start + stop
             force = inertia * omega / (arm * ta)
             gas_g = j_tot / (isp * G) * 1000
             out.append("%4.0f %5.0f %5.1f %5.1f" % (avg, math.degrees(omega), force, gas_g))
         print("%.1f %8d %6.1f %9.2f %3.0f %9.2f %7.1f %8.1f | %s | %s"
               % (h, deg, drop, v, v * 2.237, t_air, dist, vimp, out[0], out[1]))
 
-    head("15b. Ramp curvature pitch rate (end-over-end, not roll), pitch rate = v / R")
-    print("pitch rate while on a curved transition of radius R at speed v; an unbanked ramp adds zero roll rate at the lip")
+    head("15b. Curved lip pitch rate (end-over-end, not roll), lip pitch rate = v / R for a curve that reaches the lip")
+    print("lip pitch rate for a circular-arc lip curve of radius R reaching the lip at speed v; an entry-only curve followed by a straight ramp gives zero pitch rate from curvature at the lip; unbanked ramps add zero roll rate")
     for v in (6.9, 10.0, 12.9):
         row = []
         for r in (1.5, 2.0, 3.0, 5.0):
