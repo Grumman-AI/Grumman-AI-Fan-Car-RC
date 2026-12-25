@@ -1,6 +1,6 @@
 # Fan car research
 
-Goal: a 1/10 scale car that does what Tesla's October 2026 flying Roadster demo does: suck itself down, drive on walls and ceilings, then hop and flip.
+Goal: a 1/10 scale car that does what Tesla's October 2026 flying Roadster demo does: suck itself down, drive on walls and ceilings, then flip in the air off a ramp.
 
 Status: research only. No parts bought, nothing built, no design frozen. Pass 2, 2026-12-25.
 
@@ -13,14 +13,24 @@ Status: research only. No parts bought, nothing built, no design frozen. Pass 2,
 5. **Getting from floor to wall may be harder than the ceiling.** On a 1 m radius ramp the gap under the middle of a Slash opens about 13 mm, which breaks the seal unless the skirt can follow it.
 6. **The existing Slash firmware would cut the throttle on a wall or ceiling.** Its rollover guard goes to neutral past 50 degrees of roll in every mode except OFF.
 
+## Owner decisions
+
+| Date | Decision |
+|---|---|
+| 2026-12-25 | Research only for now |
+| 2026-12-25 | The goal is a ramp flip, which includes driving inverted (OQ-01) |
+| 2026-12-25 | This repo is public and the existing Slash details stay. Ask before adding more from any private repo (OQ-25) |
+
 ## Proposed order (a proposal, not a decision)
+
+Stage 3 is the goal. Stage 4 makes it look right, if the owner wants that (OQ-04). Stage 5 is out of scope unless the owner reopens it.
 
 | Stage | Proves | Main gate |
 |---|---|---|
 | 0. Bench plenum | Fan, tray and skirt hold target pressure on a flat board | Suction at least 2x car weight across the expected gap |
 | 1. Floor car | Downforce while driving, stable over seams | Pressure never drops below target in a full run |
 | 2. Wall, then ceiling | Vertical and inverted driving, tethered | Survives one fan failing |
-| 3. Ramp and flip | Mid-air roll with small gas thrusters off a ramp | Lands on its wheels repeatedly over foam |
+| 3. Ramp and flip | Mid-air roll off a ramp, by gas thruster or flywheel | Lands on its wheels repeatedly over foam |
 | 4. Scale car | Same systems in a 200 mm wide Roadster-shaped body | Mass budget closes |
 | 5. Hover or powered hop | True lift | Go or no-go after stage 3 data |
 

@@ -17,11 +17,11 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 
 | ID | Issue | Question | What settles it | Stage | Status |
 |---|---|---|---|---|---|
-| OQ-01 | [#2](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/2) | What must the finished car do: drive inverted, flip off a ramp, or truly hover? | An owner decision. Hovering roughly doubles the difficulty and changes the whole layout. | any | open |
+| OQ-01 | [#2](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/2) | What must the finished car do: drive inverted, flip off a ramp, or truly hover? | Answered by the owner, 2026-12-25: flip off a ramp, which includes driving inverted. Hovering is out of scope unless the owner reopens it. | any | answered |
 | OQ-04 | [#5](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/5) | Must it look like a true 1/10 Roadster, or is a wider body over a Slash acceptable? | An owner decision. An agent can first confirm full-size dimensions from Tesla's own documents. | 4 | open |
 | OQ-05 | [#6](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/6) | What is on hand: fans, ESCs, packs, spare Slash parts, filament, load cells? | A stock check. The project notes are not a count. | 0 | open |
 | OQ-12 | [#13](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/13) | What is the budget, and is this a personal build, a demo or a product? | An owner decision. A product changes body licensing, trademark and safety work. | any | open |
-| OQ-25 | [#26](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/26) | Should this repo be public, and should the Slash details stay in it? | Answered by the owner, 2026-12-25: the repo is public and the existing Slash details stay. Ask before adding more from any private repo. | any | answered |
+| OQ-25 | [#26](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/26) | Should this repo be public, and should the Slash details stay in it? | Answered by the owner, 2026-12-25: public, and the existing Slash details stay. Ask before adding more from any private repo. | any | answered |
 
 ## Priority 1: desk research that unblocks the first stages
 
@@ -34,6 +34,7 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 | OQ-17 | [#18](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/18) | How does the car get from floor to wall without breaking the seal? | Ramp radius against skirt travel, using the gap table in 04-sizing.md. Check how existing fan cars started their inverted runs. | 2 | open |
 | OQ-19 | [#20](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/20) | Does pointing the fan exhaust away from the surface add useful force, and how much is left when the tray is sealed? | Momentum estimate at sealed flow, then a bench check. Free-air thrust of two 50 mm fans is about 17 N, against a car weight near 38 N. | 0 | open |
 | OQ-22 | [#23](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/23) | Which pressure sensor, how many and where? | A part with range near 0 to 5 kPa, sample rate above 200 Hz and a Teensy interface, plus a port layout that catches a front or side leak. | 0 | open |
+| OQ-26 | [#29](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/29) | What ramp shape, angle and speed give enough air for a 180 or 360 degree roll? | A ramp profile and landing distance from the table in 04-sizing.md, checked against jump data for a 1/10 truck, including the pitch rate the ramp adds. | 3 | open |
 
 ## Priority 2: flips and the scale car
 
@@ -48,6 +49,8 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 | OQ-21 | [#22](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/22) | How much pressure is lost as the fan pack sags, and can fan speed be closed on pressure? | Pack discharge data at the fan current, and the headroom left at the end of a run. | 1 | open |
 | OQ-23 | [#24](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/24) | What should the test wall and ceiling be made of? | A panel size, stiffness and finish that holds the car's load without flexing the seal open, with a tether and padding. | 2 | open |
 | OQ-24 | [#25](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/25) | Should fan car firmware be its own project or a mode of the Slash firmware? | The list of changes in 05-control-and-safety.md against what can be shared. Recommend one, do not write it. | 1 | open |
+| OQ-27 | [#30](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/30) | Should the fans run, idle or stop during launch, flight and landing? | Effect of suction on ramp launch, fan torque and gyroscopic effect in the air, and spool-up time after landing, since pre-spooling was needed in prior builds. | 3 | open |
+| OQ-28 | [#31](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/31) | Can the tray, skirt and fans survive repeated landings, some on the roof? | Impact speed from 04-sizing.md, suspension travel against tray clearance, and which parts should break away. Suction wants stiff springs and landing wants soft ones. | 3 | open |
 
 ## Priority 3: later stages
 
@@ -73,3 +76,4 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 |---|---|---|
 | 2026-12-25 | 1 | Reference car, prior art, existing repos and notes, first sizing, firmware read, 16 questions |
 | 2026-12-25 | 2 | Half-scale flying build, thruster valves, axial fan against vacuum motor, flywheel flip, floor-to-wall gap, chassis sizes, 9 more questions, issues and milestones |
+| 2026-12-25 | 2b | Owner chose the ramp flip and settled OQ-25, launch numbers, 3 more questions |
