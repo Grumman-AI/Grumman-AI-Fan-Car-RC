@@ -159,3 +159,15 @@ Sentences relied on:
 - [P16] MPXV5004DP "Output: 1 V ~ 4.9 V", "Operating Pressure: 0.57PSI (3.92kPa)"; MPXV7002DP "Operating Pressure: ±0.29PSI (±2kPa)", "Response Time: 1000 µs"
 - [P17] Status bits: "0 0 Normal Operation, Valid Data"; "1 0 Stale Data"; "1 1 Diagnostic Condition"; Figure 1 labels "Status Bridge Data [13:8]" and "Bridge Data [7:0]"
 - [P17] "The TruStability ® Board Mount Pressure Sensors, HSC Series and SSC Series, offer an optional diagnostic function on both the digital and analog output devices which the customer must select as a part of the catalog listing, if it is desired."
+
+## Firmware architecture (internal)
+
+No external sources. OQ-24 in [09-firmware-architecture.md](09-firmware-architecture.md) uses only facts already published in this repo:
+
+- [03-existing-assets.md](03-existing-assets.md): Slash platform (Teensy 4.1, VectorNav VN-100S at 200 Hz, RadioMaster Boxer Max with ER8 ELRS PWM receiver), mass 3.86 kg, firmware features including four modes on CH3, and "The TODO still lists wiring and hardware tests as open, so treat it as unproven."
+- [05-control-and-safety.md](05-control-and-safety.md): the five firmware findings, from reading firmware/src/main.cpp and config.h in GerdsenAI-Slash at commit e21a8db, read, not run; the eight required fan-car behaviors; and "An inverted drop from 2.4 m lands at about 6.9 m/s in 0.7 s".
+- [04-sizing.md](04-sizing.md): 4.6 kg for the mule plus fan system, an assumption (OQ-03).
+- [06-pressure-sensing.md](06-pressure-sensing.md): OQ-22 answer, cited only as an input to the gates.
+- [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md): OQ-25 owner decision, public repo, ask before adding more from any private repo.
+
+No private repository was opened for OQ-24.
