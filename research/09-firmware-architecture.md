@@ -47,7 +47,7 @@ Already written in the Slash firmware, per 03-existing-assets.md: flight state m
 ### Eight required fan-car behaviors (from 05-control-and-safety.md)
 
 1. Fan spool-up and a pressure check before drive is allowed.
-2. Pressure sensors under the tray, front and rear at least. Without them the controller cannot know it is about to fall.
+2. Pressure sensors under the tray, front and rear at least. Without them the controller cannot know it is about to fall. OQ-22 is answered in [06-pressure-sensing.md](06-pressure-sensing.md) with a four-port diamond layout.
 3. A floor on suction that depends on surface angle, not a fixed throttle.
 4. Independent fan channels, so one failed ESC does not take both.
 5. A fan battery separate from drive, with its own voltage cutoff handled as an alarm, never as a sudden stop.
@@ -171,7 +171,7 @@ State names and transitions are a design sketch, **Inferred**, not a specificati
 ## 5. Gates before any firmware pull request (design only)
 
 1. Owner sign-off on this recommendation.
-2. Inputs settled: OQ-22 (pressure sensor and port layout), OQ-21 (fan pack sag and closed-loop fan speed on pressure), OQ-20 (landing timing budget and valve delay correction). OQ-27 (fans during launch, flight and landing) should be settled before `LAUNCH_AIRBORNE` is designed in detail.
+2. Inputs settled: OQ-22 (pressure sensor and port layout, answered in [06-pressure-sensing.md](06-pressure-sensing.md); confirm the owner accepts it), OQ-21 (fan pack sag and closed-loop fan speed on pressure), OQ-20 (landing timing budget and valve delay correction). OQ-27 (fans during launch, flight and landing) should be settled before `LAUNCH_AIRBORNE` is designed in detail.
 3. Hardware-in-the-loop replay: recorded or synthetic IMU, pressure and radio streams played into the controller on the bench, checking state transitions and outputs. Design only.
 4. Tethered bench failsafe tests, designed here and not run:
    - Radio switched off while the car is held inverted: fans must hold, drive must stop, alarm.
