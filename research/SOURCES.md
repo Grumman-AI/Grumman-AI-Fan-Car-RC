@@ -171,3 +171,40 @@ No external sources. OQ-24 in [09-firmware-architecture.md](09-firmware-architec
 - [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md): OQ-25 owner decision, public repo, ask before adding more from any private repo.
 
 No private repository was opened for OQ-24.
+
+## IMU and flip timing
+
+All accessed 2026-12-25. How far each was read is stated. Sentences below are the ones used in [07-flip-control-timing.md](07-flip-control-timing.md).
+
+- [I1] VectorNav VN-100 product page: https://www.vectornav.com/products/detail/vn-100 — specifications tables and sensor summary read
+- [I2] VectorNav VN-100 product brief, Version 12-0024-R3, © 2024: https://www.vectornav.com/docs/default-source/product-brief/vn-100-product-brief.pdf?sfvrsn=a2a5ae5f_2 — both pages read
+- [I3] VectorNav VN-100 product brief hosted by NavtechGPS, older revision: https://www.navtechgps.com/wp-content/uploads/VN100_ProductBrief_DS.pdf — performance specifications read. The 2017 industrial brochure https://cdn.geo-matching.com/6pyLGXnj.pdf gives the same 260 Hz / 256 Hz bandwidths
+- [I4] VN-100 User Manual UM001 Rev 1.2.8, firmware v1.1, hosted by NavtechGPS, PDF dated 2012–2013: https://www.navtechgps.com/wp-content/uploads/assets/1/7/VN100-T_UserManual-UM001.pdf — sections 2.7, 3.1, 3.2, SyncOut tables, Register 7 data rates and filter loop rate read
+- [I5] VN-100 User Manual UM001, Document Revision 2.22, firmware v2.1.0.0, ManualsLib page view: https://www.manualslib.com/manual/1280322/Vectornav-Vn-100.html — pages 66–67 (Synchronization Control), 76 (factory defaults), 79 (Register 54), 80 (Register 80), 98–99 (Registers 19 and 20) read
+- [I6] VN-100 User Manual UM001, Document Revision 2.02, Manualzz page view: https://manualzz.com/doc/7058254/vectornav-vn-100-smd--rugged-inertial-measurement-unit-us — IMU, NavState and NavFilter subsystem sections, AHRS filter and reference-vector text read; the page view cuts off before the register chapter
+
+Tried, not used:
+
+- https://metromatics.com.au/wp-content/uploads/2025/12/vn100-user-manual-um1000-r2.pdf — redirects (HTTP 301) to a Metromatics category page, returned HTML, not the manual
+- https://metromatics.com.au/wp-content/uploads/2025/12/VN100SMD-Datasheet-v7.0-DS100-SMD-70-R1.pdf — returned HTML, not the PDF
+- https://www.vectornav.com/resources/detail/vn-100-user-manual and https://www.vectornav.com/resources/detail/vn-100-imu-ahrs — request form, no file read
+
+Sentences relied on:
+
+- [I1] "400 Hz Navigation data; 800 Hz IMU data"
+- [I1] "Continuous attitude solution over the complete 360° range of operation"
+- [I1] gyro "Range ±2,000°/s", "Noise Density 0.0035°/s /√Hz", "Bandwidth 265 Hz", "In-Run Bias Stability < 10°/hr (5°/hr typ.)"
+- [I1] "Pitch/Roll (Dynamic) 1.0° RMS", footnote "Typical; Velocity Aiding required for applications with sustained linear accelerations."
+- [I2] "Output Data Rate (IMU) up to 800 Hz"; "Output Data Rate (Attitude) up to 400 Hz"; gyroscope bandwidth 265 Hz; accelerometer bandwidth 230 Hz
+- [I3] bandwidth row: accelerometer 260 Hz, gyroscope 256 Hz
+- [I4] "Normally the VN-100 uses its internal clock to run the internal filtering loop which is fixed at 200Hz."
+- [I4] "The un-compensated rate measurements (available in Register 252) come straight from the calibrated gyro and are not altered by the onboard running Kalman filter. The compensated rate measurements (available in Register 20) are corrected for the gyro bias drift by the onboard Kalman filter."
+- [I4] "The device defaults to trigger when the attitude information is available. To reduce the measurement latency when the device is solely used as an IMU, it is recommended that the SyncOut line is switched to trigger when new IMU measurements are available."
+- [I5] SyncOutMode: "1 Trigger at start of IMU sampling", "2 Trigger when IMU measurements are available", "3 Trigger when attitude measurements are available"
+- [I5] Register 54 IMU Measurements, gyro rows: "Uncompensated Angular rate X-axis." Register 19: "Compensated angular rates." Register 20: "Magnetic, acceleration, and compensated angular rates." Register 80: "This register contains the output values of the onboard coning and sculling algorithm."
+- [I5] factory default "Serial Baud Rate 115200"
+- [I6] "Rate” (default 800Hz)"; "NavState Rate (default 400Hz)"; "The AHRS Kalman filter consists of an EKF which nominally runs at the NavFilter Rate (default 200 Hz)."
+- [I6] "The VN-100 Kalman Filter is based on the assumption that the accelerometer measurements should only be measuring gravity down. If the sensor is subject to dynamic motion that induces accelerations, the pitch and roll estimates will be subject to increased errors."
+- [I6] "The quaternion based attitude estimation eliminates any potential gimbal lock issues incurred at high pitch angles, which can be problematic for Euler-angle based AHRS algorithms."
+
+Internal inputs, already in this repo: [02-prior-art.md](02-prior-art.md) [R7] and [R9], [03-existing-assets.md](03-existing-assets.md) VN-100S at 200 Hz, [04-sizing.md](04-sizing.md) and [tools/sizing.py](tools/sizing.py) air time, inertia, lever arm and impulse, [05-control-and-safety.md](05-control-and-safety.md) Euler-angle finding and per-valve delay correction. No private repository was opened for OQ-20.
