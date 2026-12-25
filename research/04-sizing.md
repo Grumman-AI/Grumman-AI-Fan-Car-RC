@@ -83,6 +83,17 @@ What the valve has to do for a 180 degree roll from 0.6 m, one pulse to start an
 
 So the common 2 mm, 150 psi valve is about three times too small. Festo's MHJ10 switches in 1 ms or less but is rated 160 L/min and at most 0.6 MPa (87 psi), so it is too small as well [V1].
 
+### Launch
+
+| Apex | Ramp | Speed at the lip | Lands |
+|---|---|---|---|
+| 0.6 m | 15 degrees | 13.3 m/s (30 mph) | 9.0 m out |
+| 0.6 m | 20 degrees | 10.0 m/s (22 mph) | 6.6 m out |
+| 0.6 m | 30 degrees | 6.9 m/s (15 mph) | 4.2 m out |
+| 1.0 m | 20 degrees | 12.9 m/s (29 mph) | 11.0 m out |
+
+No drag, landing at launch height. Vertical impact is 3.4 m/s from 0.6 m and 4.4 m/s from 1.0 m. The speeds are ordinary for this class of truck. The ramp also adds pitch rate, which this leaves out (OQ-26).
+
 ### Flip without gas
 
 A flywheel can roll the car by reaction. A 200 g ring of 40 mm radius needs a speed change of about 3,800 rpm for the same flip; a 100 g ring needs about 10,000 rpm. A brushless motor can plausibly do that, it is repeatable, and it removes the pressure hazard. **It can turn the car but cannot lift it, and it does not look like the real thing** (OQ-18).
@@ -103,7 +114,7 @@ Tank reference, ideal gas [C2]: 13 ci at 3,000 psi holds about 52 g and one list
 
 ## Electric lift: possible, but a different car
 
-Four good 70 mm fans make about 8.4 kgf, enough to lift a 5.2 kg car with control margin. They also need about 5 kW, 224 A on 6S and 0.71 kg of fans, and empty a 5000 mAh pack in about a minute. Four poor units would only carry 3.4 kg. That is a jet drone with wheels, which may be fine, but it is a choice for the owner (OQ-01).
+Four good 70 mm fans make about 8.4 kgf, enough to lift a 5.2 kg car with control margin. They also need about 5 kW, 224 A on 6S and 0.71 kg of fans, and empty a 5000 mAh pack in about a minute. Four poor units would only carry 3.4 kg. That is a jet drone with wheels, and it is out of scope now that the goal is a ramp flip (OQ-01).
 
 ## Floor to wall
 

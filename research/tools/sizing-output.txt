@@ -127,3 +127,11 @@ two 0.20 s pulses (start, stop): 6.1 N each
 1.5 mm hole at 800 psi: about 9.5 N
 flywheel ring 100 g, 35 mm radius:  9976 rpm holds the same roll momentum
 flywheel ring 200 g, 40 mm radius:  3819 rpm holds the same roll momentum
+
+## 14. Ramp launch for a given apex, no drag, landing at launch height
+apex 0.6 m, ramp 15 deg: 13.3 m/s (30 mph), lands 9.0 m out, vertical impact 3.4 m/s
+apex 0.6 m, ramp 20 deg: 10.0 m/s (22 mph), lands 6.6 m out, vertical impact 3.4 m/s
+apex 0.6 m, ramp 30 deg: 6.9 m/s (15 mph), lands 4.2 m out, vertical impact 3.4 m/s
+apex 1.0 m, ramp 15 deg: 17.1 m/s (38 mph), lands 14.9 m out, vertical impact 4.4 m/s
+apex 1.0 m, ramp 20 deg: 12.9 m/s (29 mph), lands 11.0 m out, vertical impact 4.4 m/s
+apex 1.0 m, ramp 30 deg: 8.9 m/s (20 mph), lands 6.9 m out, vertical impact 4.4 m/s

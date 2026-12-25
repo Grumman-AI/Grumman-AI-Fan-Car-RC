@@ -181,6 +181,16 @@ def valve():
         print("flywheel ring %3.0f g, %2.0f mm radius: %5.0f rpm holds the same roll momentum" % (m * 1000, r * 1000, w * 60 / 2 / math.pi))
 
 
+def launch():
+    head("14. Ramp launch for a given apex, no drag, landing at launch height")
+    for h in (0.6, 1.0):
+        vy = math.sqrt(2 * G * h)
+        for deg in (15, 20, 30):
+            v = vy / math.sin(math.radians(deg))
+            print("apex %.1f m, ramp %d deg: %.1f m/s (%.0f mph), lands %.1f m out, vertical impact %.1f m/s"
+                  % (h, deg, v, v * 2.237, 2 * vy * v * math.cos(math.radians(deg)) / G, vy))
+
+
 def scaling():
     head("8. What scales and what does not")
     m = 1700
@@ -190,5 +200,5 @@ def scaling():
     print("Froude time scale 1/10: %.2f, so a 4 s full-size flight looks like %.1f s" % (math.sqrt(.1), 4 * math.sqrt(.1)))
 
 
-for f in (suction, wall, leakage, fans, flight, edf_lift, flip, hop, scaling, variant, battery, fan_capability, transition, valve):
+for f in (suction, wall, leakage, fans, flight, edf_lift, flip, hop, scaling, variant, battery, fan_capability, transition, valve, launch):
     f()
