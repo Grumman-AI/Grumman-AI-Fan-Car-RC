@@ -21,7 +21,7 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 | OQ-04 | [#5](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/5) | Must it look like a true 1/10 Roadster, or is a wider body over a Slash acceptable? | An owner decision. An agent can first confirm full-size dimensions from Tesla's own documents. | 4 | open |
 | OQ-05 | [#6](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/6) | What is on hand: fans, ESCs, packs, spare Slash parts, filament, load cells? | A stock check. The project notes are not a count. | 0 | open |
 | OQ-12 | [#13](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/13) | What is the budget, and is this a personal build, a demo or a product? | An owner decision. A product changes body licensing, trademark and safety work. | any | open |
-| OQ-25 | [#26](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/26) | Should this repo go public? Its docs describe a private firmware repo and the owner's hardware, and git history keeps what is later removed. | An owner decision. If yes, publish a cleaned copy with fresh history rather than flipping this one. | any | open |
+| OQ-25 | [#26](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/26) | Should this repo be public, and should the Slash details stay in it? | Answered by the owner, 2026-12-25: the repo is public and the existing Slash details stay. Ask before adding more from any private repo. | any | answered |
 
 ## Priority 1: desk research that unblocks the first stages
 
