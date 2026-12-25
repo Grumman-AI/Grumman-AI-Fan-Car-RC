@@ -13,7 +13,7 @@ From reading `firmware/src/main.cpp` and `config.h` in GerdsenAI-Slash at commit
 ## Behavior a fan car controller needs
 
 - Fan spool-up and a pressure check before drive is allowed.
-- Pressure sensors under the tray, front and rear at least. Without them the controller cannot know it is about to fall.
+- Pressure sensors under the tray, front and rear at least. Without them the controller cannot know it is about to fall. Part, bus, and a four-port layout that also watches the sides: [06-pressure-sensing.md](06-pressure-sensing.md).
 - A floor on suction that depends on surface angle, not a fixed throttle.
 - Independent fan channels, so one failed ESC does not take both.
 - A fan battery separate from drive, with its own voltage cutoff handled as an alarm, never as a sudden stop.
