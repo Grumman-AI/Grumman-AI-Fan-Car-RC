@@ -159,3 +159,48 @@ Sentences relied on:
 - [P16] MPXV5004DP "Output: 1 V ~ 4.9 V", "Operating Pressure: 0.57PSI (3.92kPa)"; MPXV7002DP "Operating Pressure: ±0.29PSI (±2kPa)", "Response Time: 1000 µs"
 - [P17] Status bits: "0 0 Normal Operation, Valid Data"; "1 0 Stale Data"; "1 1 Diagnostic Condition"; Figure 1 labels "Status Bridge Data [13:8]" and "Bridge Data [7:0]"
 - [P17] "The TruStability ® Board Mount Pressure Sensors, HSC Series and SSC Series, offer an optional diagnostic function on both the digital and analog output devices which the customer must select as a part of the catalog listing, if it is desired."
+
+## Firmware architecture (internal)
+
+No external sources. OQ-24 in [09-firmware-architecture.md](09-firmware-architecture.md) uses only facts already published in this repo:
+
+- [03-existing-assets.md](03-existing-assets.md): Slash platform (Teensy 4.1, VectorNav VN-100S at 200 Hz, RadioMaster Boxer Max with ER8 ELRS PWM receiver), mass 3.86 kg, firmware features including four modes on CH3, and "The TODO still lists wiring and hardware tests as open, so treat it as unproven."
+- [05-control-and-safety.md](05-control-and-safety.md): the five firmware findings, from reading firmware/src/main.cpp and config.h in GerdsenAI-Slash at commit e21a8db, read, not run; the eight required fan-car behaviors; and "An inverted drop from 2.4 m lands at about 6.9 m/s in 0.7 s".
+- [04-sizing.md](04-sizing.md): 4.6 kg for the mule plus fan system, an assumption (OQ-03).
+- [06-pressure-sensing.md](06-pressure-sensing.md): OQ-22 answer, cited only as an input to the gates.
+- [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md): OQ-25 owner decision, public repo, ask before adding more from any private repo.
+
+No private repository was opened for OQ-24.
+
+## Fan battery sag and affinity laws
+
+All accessed 2026-12-25. How far each was read is stated. Sentences below are the ones used.
+
+- [B1] The Science 360, "LiPo C Rating Explained: Current, Sag and Real Limits", Nov 7, 2026, a blog, full page read: https://thescience360.com/lipo-battery-c-rating-explained/
+- [B2] HobbyKing blog, "3S, 4S & 6S LiPo Battery Voltage Chart: Safe Limits & RC Usage Guide", 12/22/2026, vendor blog, chart, sag and FAQ sections read: https://hobbyking.com/blog/3S-4S-6SBatteryUsage
+- [B3] UAVMODEL Insights, "LiPo Battery Discharge Curves: Understanding Voltage Sag Under Load", 2026-07-15, vendor blog, full page read. Background only; no number taken from it: https://blog.uavmodel.com/5995-2/
+- [B4] 4-Max Models, FMS 50 mm 11 Blade EDF V2, 4S, vendor listing, performance table read: https://www.4-max.co.uk/edf-fms-50mm-4S.html
+- [B5] AMCA International white paper, "Derivation of the Fan Laws", January 2020, PDF text, fan laws statement read: https://www.amca.org/assets/resources/public/pdf/White%20Papers/2020%20-%20Derivation%20of%20the%20Fan%20Laws.pdf
+- [B6] PE-Calc, "Fan & Pump Affinity Laws", updated Sep 16, 2026, reference page read. Cross-check of the square law only: https://pe-calc.com/cheat-sheets/fan-pump-affinity-laws.html
+
+Tried, not read:
+
+- [F3] RCGroups thrust measurements, https://www.rcgroups.com/forums/showthread.php?t=3138889 — answered with a bot-check page (HTTP 202) to both the fetch tool and curl; no Wayback copy found. The 39 A at 16.5 V figure was not re-read and is not used.
+- [F2] Flite Test forum thrust measurements, re-read: the 50 mm entry lists 950 g thrust with no current; the "43 A" entries on that page are for a 64 mm fan. The 43 A per 50 mm fan figure is taken as already listed in 04-sizing.md.
+
+Sentences relied on:
+
+- [B1] "A LiPo cell behaves, to a good first approximation, like an ideal voltage source (the resting voltage, about 4.2 V full to roughly 3.7 V at half charge) in series with a small internal resistance R."
+- [B1] "a 4S pack of 3 mΩ cells is 12 mΩ before you count wires and connectors."
+- [B1] "Take that 4S 5000 mAh pack with 3 mΩ cells and add 2 mΩ for the main leads and connector, a reasonable allowance for 10 AWG wire and a good bullet connector."
+- [B1] "At 100 A (20C), half charged (rest 3.75 V per cell = 15.0 V)"
+- [B1] "Dotted: an aged 8 mΩ cell at the same currents."
+- [B1] "RC Helicopter Fun reports 1 to 4 mΩ per cell for brand new high-capacity cells (around 5000 mAh) at room temperature, rising with age and roughly doubling in the cold."
+- [B2] "Set your ESC Low-Voltage Cutoff (LVC) or telemetry warning to 3.2V-3.4V/cell under load so the pack never hits the 3.0V danger floor."
+- [B2] "You should stop running so it rests at 14.0V-14.8V (3.50V-3.70V/cell), and never let it drop below 12.0V-13.2V (3.00V-3.30V/cell) under load."
+- [B2] "A pack's voltage always dips under heavy throttle ("voltage sag") and rebounds once you let off the power."
+- [B2] "Higher cell count increases voltage, which lets your power system deliver the same watts at lower amps, producing less heat and less voltage sag."
+- [B3] "a sharp initial voltage drop from the fully-charged 4.20V to roughly 3.85-3.90V within the first 10-15% of capacity, followed by a long, relatively flat plateau from 3.85V down to 3.60V"
+- [B4] "Motor | 2627-4500kv", "Volts under Load | 14.79V", "Current | 32.9A", "Watts | 486W", "Static Thrust | 1,086g / 2.39lbs"
+- [B5] "P2 = P1(ρ2/ρ1)1(N2/N1)2(D2/D1)2" (P is pressure; the paper uses h for head and H for power)
+- [B6] "Head or pressure — H, Δp | H ∝ N² | H₂/H₁ = (N₂/N₁)²"
