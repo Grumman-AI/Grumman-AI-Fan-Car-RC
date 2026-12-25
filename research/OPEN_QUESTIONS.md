@@ -33,7 +33,7 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 | OQ-08 | [#9](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/9) | Which skirt: printed nylon with a PTFE lip, brush, segmented or inflatable? | Published friction and leakage data, plus a bench plan that sweeps gap from 0 to 15 mm. Include wear and floor damage. | 0 | open |
 | OQ-17 | [#18](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/18) | How does the car get from floor to wall without breaking the seal? | Ramp radius against skirt travel, using the gap table in 04-sizing.md. Check how existing fan cars started their inverted runs. | 2 | open |
 | OQ-19 | [#20](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/20) | Does pointing the fan exhaust away from the surface add useful force, and how much is left when the tray is sealed? | Momentum estimate at sealed flow, then a bench check. Free-air thrust of two 50 mm fans is about 17 N, against a car weight near 38 N. | 0 | open |
-| OQ-22 | [#23](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/23) | Which pressure sensor, how many and where? | A part with range near 0 to 5 kPa, sample rate above 200 Hz and a Teensy interface, plus a port layout that catches a front or side leak. | 0 | open |
+| OQ-22 | [#23](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/23) | Which pressure sensor, how many and where? | Answered in 06-pressure-sensing.md: Honeywell TruStability HSC 3.3 V SPI (`060MD` / `001PD`, or `020ND` if the 3.27–3.33 V window can be held) or TE MS4525DO 3.3 V SPI `001D`; four-port diamond on the 8.25 × 11 in tray. Digital ABP2 sits at/below 200 Hz. | 0 | answered |
 | OQ-26 | [#29](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/29) | What ramp shape, angle and speed give enough air for a 180 or 360 degree roll? | A ramp profile and landing distance from the table in 04-sizing.md, checked against jump data for a 1/10 truck, including the pitch rate the ramp adds. | 3 | open |
 
 ## Priority 2: flips and the scale car
@@ -77,3 +77,4 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 | 2026-12-25 | 1 | Reference car, prior art, existing repos and notes, first sizing, firmware read, 16 questions |
 | 2026-12-25 | 2 | Half-scale flying build, thruster valves, axial fan against vacuum motor, flywheel flip, floor-to-wall gap, chassis sizes, 9 more questions, issues and milestones |
 | 2026-12-25 | 2b | Owner chose the ramp flip and settled OQ-25, launch numbers, 3 more questions |
+| 2026-12-25 | 3 | OQ-22 pressure sensor selection and multi-port plenum layout |
