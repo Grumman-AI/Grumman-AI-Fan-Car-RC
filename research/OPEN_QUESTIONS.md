@@ -34,7 +34,7 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 | OQ-17 | [#18](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/18) | How does the car get from floor to wall without breaking the seal? | Ramp radius against skirt travel, using the gap table in 04-sizing.md. Check how existing fan cars started their inverted runs. | 2 | open |
 | OQ-19 | [#20](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/20) | Does pointing the fan exhaust away from the surface add useful force, and how much is left when the tray is sealed? | Momentum estimate at sealed flow, then a bench check. Free-air thrust of two 50 mm fans is about 17 N, against a car weight near 38 N. | 0 | open |
 | OQ-22 | [#23](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/23) | Which pressure sensor, how many and where? | Answered in 06-pressure-sensing.md: Honeywell TruStability HSC 3.3 V SPI (`060MD` / `001PD`, or `020ND` if the 3.27–3.33 V window can be held) or TE MS4525DO 3.3 V SPI `001D`; four-port diamond on the 8.25 × 11 in tray. Digital ABP2 sits at/below 200 Hz. | 0 | answered |
-| OQ-26 | [#29](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/29) | What ramp shape, angle and speed give enough air for a 180 or 360 degree roll? | A ramp profile and landing distance from the table in 04-sizing.md, checked against jump data for a 1/10 truck, including the pitch rate the ramp adds. | 3 | open |
+| OQ-26 | [#29](https://github.com/Grumman-AI/Grumman-AI-Fan-Car-RC/issues/29) | What ramp shape, angle and speed give enough air for a 180 or 360 degree roll? | Narrowed 2026-12-25 (Modeled in 04-sizing.md and sizing.py section 15): 20–30 deg lip with lip-reaching curve R >= 3 m (lip pitch rate v/R; entry-only curve adds zero lip pitch rate from curvature) and landing 1–2 m below lip, zero ramp roll; 30 deg at 15 mph (6.86 m/s) and 0.6 m ballistic apex gives 5.2 N pulses and 5.3 g total gas (start+stop) for 180 deg at 1 m drop, and 8.7 N pulses and 8.9 g total gas for 360 deg at 2 m drop — both below the ~10.5 N modeled orifice estimate (3.5 mm, 150 psi, ideal nozzle less 20 percent), not verified valve capacity. Still open before closing: documented 1/10-truck jump comparison with launch speed/ramp telemetry (current benchmarks are a vendor top-speed claim and a custom-truck 197 ft distance with no scale/telemetry), a named valve meeting OQ-07 flow/response, and bench/track validation. | 3 | narrowed |
 
 ## Priority 2: flips and the scale car
 
@@ -81,3 +81,6 @@ Scope from the owner: **research only**. No purchases, no firmware, no CAD relea
 | 2026-12-25 | 3d | OQ-24 firmware architecture recommendation |
 | 2026-12-25 | 3b | OQ-20 flip timing budget and IMU quaternion/rate control |
 | 2026-12-25 | 3c | OQ-21 fan battery sag and closed-loop pressure regulation |
+| 2026-12-25 | 3e | OQ-26 ramp profile and roll timing model |
+| 2026-12-25 | 3f | OQ-26 review fixes: linear impulse gas mass, climb speed formula, curved-lip geometry |
+| 2026-12-25 | 3g | OQ-26 status narrowed: orifice-estimate label, 1/10 jump data and OQ-07 valve left open |

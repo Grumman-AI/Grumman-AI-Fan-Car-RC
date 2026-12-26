@@ -135,3 +135,24 @@ apex 0.6 m, ramp 30 deg: 6.9 m/s (15 mph), lands 4.2 m out, vertical impact 3.4 
 apex 1.0 m, ramp 15 deg: 17.1 m/s (38 mph), lands 14.9 m out, vertical impact 4.4 m/s
 apex 1.0 m, ramp 20 deg: 12.9 m/s (29 mph), lands 11.0 m out, vertical impact 4.4 m/s
 apex 1.0 m, ramp 30 deg: 8.9 m/s (20 mph), lands 6.9 m out, vertical impact 4.4 m/s
+
+## 15. Ramp profile and 180/360 deg roll with de-spin before landing (OQ-26)
+roll inertia 0.0285 kg m2, lever arm 0.148 m (A, section 13); 0.15 s spin-up and 0.15 s spin-down each, angular rate zero at touchdown; Isp 30 s (A)
+drop is landing surface height below the launch lip (0 = level table as section 14). apex_h is ballistic apex height above lip. Force is N per effective thrust pulse; gas_g is total gas for BOTH start and stop pulses.
+apex_h ramp_deg drop_m speed_m_s mph airtime_s lands_m v_impact | 180: avg peak deg/s force_N gas_g_total | 360: avg peak deg/s force_N gas_g_total
+0.3       20    0.0      7.09  16      0.49     3.3      7.1 |  364   522  11.7  11.9 |  728  1044  23.4  23.9
+0.3       20    1.0      7.09  16      0.76     5.1      8.4 |  236   294   6.6   6.7 |  472   588  13.2  13.4
+0.6       20    0.0     10.03  22      0.70     6.6     10.0 |  257   328   7.3   7.5 |  515   655  14.7  15.0
+0.6       20    0.5     10.03  22      0.82     7.8     10.5 |  219   267   6.0   6.1 |  437   535  12.0  12.2
+0.6       20    1.0     10.03  22      0.92     8.7     11.0 |  195   233   5.2   5.3 |  391   467  10.5  10.7
+0.6       30    1.0      6.86  15      0.92     5.5      8.2 |  195   233   5.2   5.3 |  391   467  10.5  10.7
+0.6       20    2.0     10.03  22      1.08    10.2     11.8 |  167   194   4.3   4.4 |  334   388   8.7   8.9
+0.6       30    2.0      6.86  15      1.08     6.4      9.3 |  167   194   4.3   4.4 |  334   388   8.7   8.9
+1.0       20    1.0     12.95  29      1.09    13.3     13.7 |  165   191   4.3   4.4 |  330   383   8.6   8.7
+
+## 15b. Curved lip pitch rate (end-over-end, not roll), lip pitch rate = v / R for a curve that reaches the lip
+lip pitch rate for a circular-arc lip curve of radius R reaching the lip at speed v; an entry-only curve followed by a straight ramp gives zero pitch rate from curvature at the lip; unbanked ramps add zero roll rate
+v=6.9 m/s: R=1.5 m:  264 deg/s (264 deg in 1 s air); R=2.0 m:  198 deg/s (198 deg in 1 s air); R=3.0 m:  132 deg/s (132 deg in 1 s air); R=5.0 m:   79 deg/s ( 79 deg in 1 s air)
+v=10.0 m/s: R=1.5 m:  382 deg/s (382 deg in 1 s air); R=2.0 m:  286 deg/s (286 deg in 1 s air); R=3.0 m:  191 deg/s (191 deg in 1 s air); R=5.0 m:  115 deg/s (115 deg in 1 s air)
+v=12.9 m/s: R=1.5 m:  493 deg/s (493 deg in 1 s air); R=2.0 m:  370 deg/s (370 deg in 1 s air); R=3.0 m:  246 deg/s (246 deg in 1 s air); R=5.0 m:  148 deg/s (148 deg in 1 s air)
+197 ft (60.0 m) reported RC long jump [J3]: on a 20 deg lip onto a level table at lip height it needs 30.3 m/s (67.7 mph), before drag

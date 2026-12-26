@@ -200,5 +200,48 @@ def scaling():
     print("Froude time scale 1/10: %.2f, so a 4 s full-size flight looks like %.1f s" % (math.sqrt(.1), 4 * math.sqrt(.1)))
 
 
-for f in (suction, wall, leakage, fans, flight, edf_lift, flip, hop, scaling, variant, battery, fan_capability, transition, valve, launch):
+def ramp_roll():
+    head("15. Ramp profile and 180/360 deg roll with de-spin before landing (OQ-26)")
+    inertia, arm, isp = 0.0285, 0.148, 30.0   # A same roll inertia/arm as section 13; cold gas Isp 30 s assumption as in section 7
+    ta = 0.15                               # A spin-up and spin-down duration each (trapezoidal roll profile)
+    print("roll inertia %.4f kg m2, lever arm %.3f m (A, section 13); %.2f s spin-up and %.2f s spin-down each, angular rate zero at touchdown; Isp %.0f s (A)"
+          % (inertia, arm, ta, ta, isp))
+    print("drop is landing surface height below the launch lip (0 = level table as section 14). apex_h is ballistic apex height above lip. Force is N per effective thrust pulse; gas_g is total gas for BOTH start and stop pulses.")
+    print("apex_h ramp_deg drop_m speed_m_s mph airtime_s lands_m v_impact | 180: avg peak deg/s force_N gas_g_total | 360: avg peak deg/s force_N gas_g_total")
+    for h, deg, drop in ((0.3, 20, 0.0), (0.3, 20, 1.0), (0.6, 20, 0.0), (0.6, 20, 0.5), (0.6, 20, 1.0), (0.6, 30, 1.0), (0.6, 20, 2.0), (0.6, 30, 2.0), (1.0, 20, 1.0)):
+        vy = math.sqrt(2 * G * h)
+        v = vy / math.sin(math.radians(deg))
+        vx = v * math.cos(math.radians(deg))
+        td = (-vy + math.sqrt(vy * vy + 2 * G * drop)) / G
+        t_air = 2 * vy / G + td
+        dist = vx * t_air
+        vimp = math.sqrt(vx * vx + (vy + G * td) ** 2)
+        out = []
+        for ang in (180, 360):
+            avg = ang / t_air
+            omega = math.radians(ang) / (t_air - ta)
+            j_tot = 2 * inertia * omega / arm   # angular impulse (N m s) / lever arm (m) = linear impulse (N s) for start + stop
+            force = inertia * omega / (arm * ta)
+            gas_g = j_tot / (isp * G) * 1000
+            out.append("%4.0f %5.0f %5.1f %5.1f" % (avg, math.degrees(omega), force, gas_g))
+        print("%.1f %8d %6.1f %9.2f %3.0f %9.2f %7.1f %8.1f | %s | %s"
+              % (h, deg, drop, v, v * 2.237, t_air, dist, vimp, out[0], out[1]))
+
+    head("15b. Curved lip pitch rate (end-over-end, not roll), lip pitch rate = v / R for a curve that reaches the lip")
+    print("lip pitch rate for a circular-arc lip curve of radius R reaching the lip at speed v; an entry-only curve followed by a straight ramp gives zero pitch rate from curvature at the lip; unbanked ramps add zero roll rate")
+    for v in (6.9, 10.0, 12.9):
+        row = []
+        for r in (1.5, 2.0, 3.0, 5.0):
+            w = v / r
+            row.append("R=%.1f m: %4.0f deg/s (%3.0f deg in 1 s air)" % (r, math.degrees(w), math.degrees(w)))
+        print("v=%.1f m/s: " % v + "; ".join(row))
+
+    d_rec = 197 * 0.3048
+    deg = math.radians(20)
+    v_rec = math.sqrt(d_rec * G / math.sin(2 * deg))
+    print("197 ft (%.1f m) reported RC long jump [J3]: on a 20 deg lip onto a level table at lip height it needs %.1f m/s (%.1f mph), before drag"
+          % (d_rec, v_rec, v_rec * 2.237))
+
+
+for f in (suction, wall, leakage, fans, flight, edf_lift, flip, hop, scaling, variant, battery, fan_capability, transition, valve, launch, ramp_roll):
     f()

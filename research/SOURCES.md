@@ -241,3 +241,14 @@ Sentences relied on:
 - [B4] "Motor | 2627-4500kv", "Volts under Load | 14.79V", "Current | 32.9A", "Watts | 486W", "Static Thrust | 1,086g / 2.39lbs"
 - [B5] "P2 = P1(ρ2/ρ1)1(N2/N1)2(D2/D1)2" (P is pressure; the paper uses h for head and H for power)
 - [B6] "Head or pressure — H, Δp | H ∝ N² | H₂/H₁ = (N₂/N₁)²"
+
+## Ramp jumps (added 2026-12-25 for OQ-26)
+
+- [J1] Traxxas, "How to Perform Flips and Tricks", article text read via text fetch (video embedded on page not transcribed): https://traxxas.com/articles/how-to-perform-rc-tricks
+- [J3] RC Car Action, report of the Dude Perfect / Traxxas 197 ft RC long jump, article text read (full video not watched; no launch speed, ramp angle or scale stated in text): https://www.rccaraction.com/197-feet-watch-traxxas-the-dude-perfect-guys-break-the-rc-long-jump-record-plus-other-stunts-video/
+
+Sentences relied on:
+- [J1] "The key to rotation is precise throttle control."
+- [J1] "An RC truck flying through the air at 50+ mph can cause serious damage to property, pets, or yourself."
+- [J1] "With a 60+ mph top speed" (Slash 4X4 VXL — vendor top-speed claim, not a measured jump launch speed)
+- [J3] "a record-breaking jump over a Traxxas 18-wheeler to the tune of 197 feet" (reported distance; used as a distance benchmark only, never as 1/10 jump telemetry)
