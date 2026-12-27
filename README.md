@@ -1,3 +1,5 @@
+![Grumman AI card. Can a car drive upside down? Drawing of a 1/10 scale RC car hanging from a ceiling, with two fans blowing air down. Nothing built yet.](docs/images/social-card.png)
+
 # Grumman-AI-Fan-Car-RC
 
 ## Research
